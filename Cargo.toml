@@ -21,8 +21,8 @@ edition = "2024"
 cfg-if = "1.0.0"
 generic-array = "0.14.7"
 libc = "0.2.145"
-mmap = { package = "mmap-fixed-fixed", version = "0.2.0" }
-region = "3.0.0"
+mmap = { package = "mmap-fixed-fixed", git = "https://github.com/renamed23/rust-mmap-fixed-fixed", branch = "self-use" }
+region = { git = "https://github.com/renamed23/region-rs", branch = "self-use" }
 slice-pool = { package = "slice-pool2", version = "0.4.3" }
 
 [dev-dependencies]

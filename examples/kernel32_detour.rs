@@ -5,7 +5,6 @@ use std::{ffi::CStr, os::raw::c_void, sync::LazyLock};
 
 use retour::GenericDetour;
 use windows::{
-  core::PCSTR,
   Win32::{
     Foundation::{BOOL, HANDLE, HMODULE},
     System::{
@@ -15,6 +14,7 @@ use windows::{
       },
     },
   },
+  core::PCSTR,
 };
 type fn_LoadLibraryA = extern "system" fn(PCSTR) -> HMODULE;
 
@@ -38,7 +38,7 @@ extern "system" fn our_LoadLibraryA(lpFileName: PCSTR) -> HMODULE {
   return ret_val;
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 unsafe extern "system" fn DllMain(_hinst: HANDLE, reason: u32, _reserved: *mut c_void) -> BOOL {
   match reason {
     DLL_PROCESS_ATTACH => {
