@@ -1,10 +1,8 @@
-use once_cell::sync::Lazy;
-
 use crate::{alloc, arch, error::Result, pic};
-use std::sync::Mutex;
+use std::sync::{LazyLock, Mutex};
 
 /// Shared allocator for all detours.
-pub static POOL: Lazy<Mutex<alloc::ThreadAllocator>> = Lazy::new(|| {
+pub static POOL: LazyLock<Mutex<alloc::ThreadAllocator>> = LazyLock::new(|| {
   // Use a range of +/- 2 GB for seeking a memory block
   Mutex::new(alloc::ThreadAllocator::new(arch::meta::DETOUR_RANGE))
 });
